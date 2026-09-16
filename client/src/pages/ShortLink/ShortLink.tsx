@@ -7,11 +7,13 @@ const ShortLink = () => {
     const navigate = useNavigate();
     const [shortLink, setShortLink] = useState('');
     const [longLink, setLongLink] = useState('');
+    const [customCode, setCustomCode] = useState('');
     const [copied, setCopied] = useState(false);
 
     // 处理表单提交
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const trimmedCode = customCode.trim();
         const res = await fetch('/api/short-link', {
             method: 'POST',
             headers: {
@@ -19,6 +21,7 @@ const ShortLink = () => {
             },
             body: JSON.stringify({
                 longLink,
+                ...(trimmedCode ? { customCode: trimmedCode } : {}),
             }),
         });
         const data = await res.json();
@@ -34,6 +37,7 @@ const ShortLink = () => {
     const handleReset = () => {
         setLongLink('');
         setShortLink('');
+        setCustomCode('');
         setCopied(false);
     };
 
@@ -78,6 +82,7 @@ const ShortLink = () => {
           </div>
           <form className="flex flex-col items-center" onSubmit={handleSubmit}>
             <input value={longLink} type="text" onChange={e => setLongLink(e.target.value)} placeholder="请输入长链接" className="w-full p-4 border border-gray-300 rounded-md" />
+            <input value={customCode} type="text" onChange={e => setCustomCode(e.target.value)} placeholder="自定义短码（可选，如 my-link）" className="w-full p-4 border border-gray-300 rounded-md mt-3" />
             <div className="w-full mt-4 flex gap-2">
               <input value={shortLink} type="text" placeholder="短链接" className="flex-1 p-4 border border-gray-300 rounded-md bg-gray-50" readOnly/>
               <button

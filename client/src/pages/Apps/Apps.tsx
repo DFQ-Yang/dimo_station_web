@@ -22,6 +22,14 @@ const Apps = () => {
     },
     {
       id: 3,
+      title: '特殊计算器',
+      description: '用于计算特殊数学公式',
+      icon: <MoreHorizontal size={32} className="text-gray-400" />,
+      path: '/apps/special-calculator',
+      status: 'available',
+    },
+    {
+      id: 4,
       title: '更多应用开发中',
       description: '更多实用工具正在开发中，敬请期待...',
       icon: <MoreHorizontal size={32} className="text-gray-400" />,

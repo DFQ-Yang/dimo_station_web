@@ -18,3 +18,11 @@ dist
 # Lock files
 package-lock.json
 **/package-lock.json
+
+# Test scripts
+**/test
+**/tests
+**/__tests__
+**/test/**
+**/tests/**
+**/__tests__/**
