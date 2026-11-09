@@ -12,6 +12,6 @@
     "resolveJsonModule": true,
     "moduleResolution": "node"
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "src/utils", "src/utils/qrcode_utils.ts"],
   "exclude": ["node_modules", "dist"]
 }

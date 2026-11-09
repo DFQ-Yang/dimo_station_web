@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileUp, MoreHorizontal } from 'lucide-react';
+import { ArrowRight, FileUp, Lock, MoreHorizontal } from 'lucide-react';
 import AppCard from './components/AppCard';
 
 const Apps = () => {
@@ -14,10 +14,10 @@ const Apps = () => {
     },
     {
       id: 2,
-      title: '短链接转换',
-      description: '放入指定的长链接，即可生成短链接，有效期10天',
+      title: '长短链接转换',
+      description: '放入指定的长链接，即可生成短链接或长链接，有效期10天',
       icon: <MoreHorizontal size={32} className="text-primary" />,
-      path: '/apps/short-link',
+      path: '/apps/link',
       status: 'available',
     },
     {
@@ -30,6 +30,14 @@ const Apps = () => {
     },
     {
       id: 4,
+      title: '在线私密消息',
+      description: '写下一条消息，生成 6 位提取码与二维码，可设有效期与一次性销毁。',
+      icon: <Lock size={32} className="text-primary" />,
+      path: '/apps/online-message',
+      status: 'available',
+    },
+    {
+      id: 5,
       title: '更多应用开发中',
       description: '更多实用工具正在开发中，敬请期待...',
       icon: <MoreHorizontal size={32} className="text-gray-400" />,

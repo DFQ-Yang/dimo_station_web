@@ -4,7 +4,13 @@ export interface SignalMessage {
   type: 'join' | 'leave' | 'offer' | 'answer' | 'ice-candidate' | 'room-full' | 'peer-left' | 'file-info' | 'file-accept' | 'file-reject' | 'file-chunk' | 'file-complete';
   roomCode?: string;
   sdp?: string;
-  candidate?: RTCIceCandidateInit;
+  // 避免引入 DOM lib，这里用 RTCIceCandidateInit 的结构化等价类型
+  candidate?: {
+    candidate: string;
+    sdpMid?: string | null;
+    sdpMLineIndex?: number | null;
+    usernameFragment?: string | null;
+  };
   fileId?: string;
   fileName?: string;
   fileSize?: number;

@@ -1,5 +1,5 @@
 import { WebSocket } from 'ws';
-import { Room, Peer } from './types';
+import { Room, Peer } from '../../core/types';
 
 class RoomManager {
   private rooms: Map<string, Room> = new Map();

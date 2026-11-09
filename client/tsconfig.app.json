@@ -23,5 +23,5 @@
     "noUncheckedSideEffectImports": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["src"]
+  "include": ["src", "../server/src/utils/qrcode_utils.ts"]
 }

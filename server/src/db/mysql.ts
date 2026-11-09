@@ -7,20 +7,15 @@ const pool = mysql.createPool({
   password: process.env.MYSQL_PASSWORD || '<PASSWORD>',
   database: process.env.MYSQL_DATABASE || 'codebuddy',
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 2,
   queueLimit: 0,
 });
 
 //Test connection
 export async function testConnection() {
-  pool.getConnection()
-    .then(conn => {
-      console.log('MySQL connection established successfully');
-      conn.release();
-    })
-    .catch(err => {
-      console.error('MySQL connection error:', err.message);
-    });
+  const conn = await pool.getConnection();
+  console.log('MySQL connection established successfully');
+  conn.release();
 }
 
 export default pool;

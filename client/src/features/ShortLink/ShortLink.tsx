@@ -1,9 +1,9 @@
-/** 短链接生成器 */
+/** 长短链接生成器 */
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 
-const ShortLink = () => {
+const ShortLongLink = () => {
     const navigate = useNavigate();
     const [shortLink, setShortLink] = useState('');
     const [longLink, setLongLink] = useState('');
@@ -11,10 +11,9 @@ const ShortLink = () => {
     const [copied, setCopied] = useState(false);
 
     // 处理表单提交
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    const handleShortLink = async () => {
         const trimmedCode = customCode.trim();
-        const res = await fetch('/api/short-link', {
+        const res = await fetch('/api/link', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -22,6 +21,7 @@ const ShortLink = () => {
             body: JSON.stringify({
                 longLink,
                 ...(trimmedCode ? { customCode: trimmedCode } : {}),
+                type: 'short'
             }),
         });
         const data = await res.json();
@@ -29,7 +29,30 @@ const ShortLink = () => {
             setShortLink(data.shortLink);
             setCopied(false);
         } else {
-            alert(data.message || '短链接生成失败');
+            alert(data.message || '长短链接生成失败');
+        }
+    };
+
+    // 处理表单提交
+    const handleLongLink = async () => {
+        const trimmedCode = customCode.trim();
+        const res = await fetch('/api/link', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                longLink,
+                ...(trimmedCode ? { customCode: trimmedCode } : {}),
+                type: 'long'
+            }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+            setShortLink(data.shortLink);
+            setCopied(false);
+        } else {
+            alert(data.message || '长短链接生成失败');
         }
     };
 
@@ -78,9 +101,9 @@ const ShortLink = () => {
             >
               ← 返回
             </button>
-            <h1 className="text-3xl font-bold text-gray-900">短链接生成器</h1>
+            <h1 className="text-3xl font-bold text-gray-900">长短链接生成器</h1>
           </div>
-          <form className="flex flex-col items-center" onSubmit={handleSubmit}>
+          <form className="flex flex-col items-center" onSubmit={(e) => e.preventDefault()}>
             <input value={longLink} type="text" onChange={e => setLongLink(e.target.value)} placeholder="请输入长链接" className="w-full p-4 border border-gray-300 rounded-md" />
             <input value={customCode} type="text" onChange={e => setCustomCode(e.target.value)} placeholder="自定义短码（可选，如 my-link）" className="w-full p-4 border border-gray-300 rounded-md mt-3" />
             <div className="w-full mt-4 flex gap-2">
@@ -94,8 +117,11 @@ const ShortLink = () => {
                 {copied ? '已复制' : '复制'}
               </button>
             </div>
-            <button type="submit" className="mt-4 bg-primary text-white px-8 py-2 rounded-md hover:opacity-90 transition-opacity">
+            <button type="button" onClick={handleShortLink} name='action' value={'short'} className="mt-4 bg-primary text-white px-8 py-2 rounded-md hover:opacity-90 transition-opacity">
               生成短链接
+            </button>
+            <button type="button" onClick={handleLongLink} className="mt-4 bg-primary text-white px-8 py-2 rounded-md hover:opacity-90 transition-opacity">
+              生成长链接
             </button>
             <button
               type="button"
@@ -109,4 +135,4 @@ const ShortLink = () => {
       </div>
   );
 };
-export default ShortLink;
+export default ShortLongLink;
