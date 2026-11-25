@@ -67,7 +67,7 @@ npm install
 | `REDIS_PASSWORD` | Redis 密码 | `<PASSWORD>` |
 | `SHORT_LINK_BASE_URL` | 短链接拼接使用的站点域名 | `http://localhost:3301` |
 
-数据库表结构见 `server/src/db/schema.sql`，首次运行请先执行该脚本建库建表。
+数据库表结构见 `server/src/db/schema.sql`，首次运行请先执行该脚本建库建表
 
 ### 启动开发服务器
 
