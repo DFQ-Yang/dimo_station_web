@@ -6,11 +6,11 @@ const Apps = () => {
   const apps = [
     {
       id: 1,
-      title: 'P2P 文件传输',
-      description: '基于 WebRTC 的浏览器端对端文件传输工具，无需上传到服务器，保护您的隐私。',
+      title: '文件传输',
+      description: '上传本地文件（≤20MB），生成 8 位提取码与分享链接，文件 24 小时后自动删除。',
       icon: <FileUp size={32} className="text-primary" />,
-      path: '/apps/p2p-transfer',
-      status: 'coming-soon',
+      path: '/apps/file-transfer',
+      status: 'available',
     },
     {
       id: 2,

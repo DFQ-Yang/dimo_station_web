@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "P2P 文件传输信令服务器",
+  "description": "个人网站后端服务",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
@@ -13,6 +13,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1178.0",
+    "@aws-sdk/s3-request-presigner": "^3.1178.0",
     "bloom-filters": "^3.0.4",
     "bullmq": "^6.3.8",
     "cors": "^2.8.6",

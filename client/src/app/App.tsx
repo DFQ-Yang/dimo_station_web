@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainLayout from '../components/Layout/MainLayout';
 import './App.css';
-import React, { lazy, Suspense}from 'react';
+import { lazy, Suspense } from 'react';
 
 // 懒加载, 提高首屏加载速度
-const P2PTransfer = lazy(() => import('../features/P2PTransfer/P2PTransfer'));
+const FileTransfer = lazy(() => import('../features/FileTransfer/FileTransfer'));
 const ShortLink = lazy(() => import('../features/ShortLink/ShortLink'));
 const OnlineMessage = lazy(() => import('../features/OnlineMessage/OnlineMessage'));
 const SpecialCalculator = lazy(() => import('../features/SpecialCalculator/SpecialCalculator'));
@@ -19,7 +19,7 @@ function App() {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Home />} />
             <Route path="apps" element={<Apps />} />
-            <Route path="apps/p2p-transfer" element={<P2PTransfer />} />
+            <Route path="apps/file-transfer" element={<FileTransfer />} />
             <Route path="apps/link" element={<ShortLink />} />
             <Route path="apps/online-message" element={<OnlineMessage />} />
             <Route path="apps/special-calculator" element={<SpecialCalculator />} />

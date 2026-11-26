@@ -17,3 +17,14 @@ CREATE TABLE IF NOT EXISTS myweb_db.online_message_table(
     one_time tinyint(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS myweb_db.file_transfer_table(
+    code VARCHAR(8) NOT NULL UNIQUE,
+    fileName VARCHAR(255) NOT NULL,
+    fileSize BIGINT NOT NULL,
+    fileType VARCHAR(255) NOT NULL,
+    expires_at datetime NOT NULL,
+    status tinyint(1) NOT NULL DEFAULT 0,
+    INDEX (code),
+    PRIMARY KEY (code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,7 +1,7 @@
 import { createServer } from "http";
 import { startShortLongLinkService } from "./modules/short-link/short-link.service";
 import { startOnlineMessageService } from "./modules/online-message/online-message.service";
-import { startP2PTransferService } from "./modules/p2p-transfer/p2p-transfer.service";
+import { startFileTransferService } from "./modules/file-transfer/file-transfer.service";
 import cluster from 'node:cluster';
 import { BloomFilter } from 'bloom-filters';
 import os from 'os';
@@ -73,7 +73,7 @@ async function bootstrap() {
   const PORT = Number(process.env.PORT) || 3301;
   const httpServer = createServer();
   startShortLongLinkService(app, redisClient, bloomFilter);
-  startP2PTransferService(httpServer);
+  startFileTransferService(app);
   startOnlineMessageService(app);
   // 关键：把唯一的 Express app 挂到 httpServer 上，否则所有 HTTP 请求都无人处理（404）
   httpServer.on('request', app);
