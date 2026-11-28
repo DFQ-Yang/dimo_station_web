@@ -59,6 +59,20 @@ const FileTransfer = () => {
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState('');
 
+  // —— 手动输入提取码 ——
+  const [inputCode, setInputCode] = useState('');
+  const [inputError, setInputError] = useState('');
+
+  const handleOpenByCode = () => {
+    const trimmed = inputCode.trim();
+    if (!trimmed) {
+      setInputError('请输入提取码');
+      return;
+    }
+    setInputError('');
+    navigate(`/apps/file-transfer?code=${encodeURIComponent(trimmed)}`);
+  };
+
   // 下载模式：只查询一次；若上传方还没通知完成，让用户手动刷新而不是定时轮询
   useEffect(() => {
     if (!viewCode) return;
@@ -286,6 +300,17 @@ const FileTransfer = () => {
                 <p className="text-xs text-gray-400">文件将在上传后 24 小时自动删除，过期后无法再下载。</p>
               </div>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                setInputCode('');
+                setInputError('');
+                navigate('/apps/file-transfer');
+              }}
+              className="text-sm text-primary hover:underline self-center"
+            >
+              使用其他提取码
+            </button>
           </div>
 
         </div>
@@ -378,6 +403,28 @@ const FileTransfer = () => {
             >
               {uploading ? '上传中…' : '上传并生成提取码'}
             </button>
+
+            <div className="border-t border-gray-200 pt-6 flex flex-col gap-3">
+              <p className="text-sm font-medium text-gray-800">已经有提取码？直接查看或下载文件</p>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={inputCode}
+                  onChange={(e) => { setInputCode(e.target.value); setInputError(''); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleOpenByCode(); }}
+                  placeholder="输入好友分享的提取码"
+                  className="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                <button
+                  type="button"
+                  onClick={handleOpenByCode}
+                  className="btn-secondary whitespace-nowrap"
+                >
+                  查看文件
+                </button>
+              </div>
+              {inputError && <p className="text-sm text-red-600">{inputError}</p>}
+            </div>
           </div>
         ) : (
           <div className="card p-8 flex flex-col items-center gap-6">

@@ -38,6 +38,20 @@ const OnlineMessage = () => {
   const [viewError, setViewError] = useState('');
   const [loadingView, setLoadingView] = useState(false);
 
+  // —— 手动输入提取码 ——
+  const [inputCode, setInputCode] = useState('');
+  const [inputError, setInputError] = useState('');
+
+  const handleOpenByCode = () => {
+    const trimmed = inputCode.trim();
+    if (!trimmed) {
+      setInputError('请输入提取码');
+      return;
+    }
+    setInputError('');
+    navigate(`/apps/online-message?code=${encodeURIComponent(trimmed)}`);
+  };
+
   // 读取模式：挂载时按提取码拉取消息（一次性消息后端会在读取后销毁）
   useEffect(() => {
     if (!viewCode) return;
@@ -154,6 +168,17 @@ const OnlineMessage = () => {
                 </p>
               </>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                setInputCode('');
+                setInputError('');
+                navigate('/apps/online-message');
+              }}
+              className="text-sm text-primary hover:underline self-center"
+            >
+              使用其他提取码
+            </button>
           </div>
         </div>
       </div>
@@ -231,6 +256,28 @@ const OnlineMessage = () => {
             >
               {generating ? '生成中…' : '生成提取码'}
             </button>
+
+            <div className="border-t border-gray-200 pt-6 flex flex-col gap-3">
+              <p className="text-sm font-medium text-gray-800">已经有提取码？直接读取消息</p>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={inputCode}
+                  onChange={(e) => { setInputCode(e.target.value); setInputError(''); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleOpenByCode(); }}
+                  placeholder="输入好友分享的提取码"
+                  className="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                <button
+                  type="button"
+                  onClick={handleOpenByCode}
+                  className="bg-gray-200 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-300 transition-colors whitespace-nowrap"
+                >
+                  读取消息
+                </button>
+              </div>
+              {inputError && <p className="text-sm text-red-600">{inputError}</p>}
+            </div>
           </div>
         ) : (
           <div className="bg-white rounded-lg shadow p-8 flex flex-col items-center gap-6">
